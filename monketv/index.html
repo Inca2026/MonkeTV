@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonkeTV — Customizable Live TV Hub</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <button id="toggleSidebarBtn" title="Toggle Channel Guide">☰</button>
+      <div class="logo-text">🐒 Monke<span>TV</span></div>
+    </div>
+
+    <div class="toolbar">
+      <select id="presetSelect" title="Select Public Playlist">
+        <option value="https://github.io">🇺🇸 USA Public Channels</option>
+        <option value="https://github.io">📰 Global News</option>
+        <option value="https://github.io">⚽ Sports Streams</option>
+        <option value="https://github.io">🎵 Music TV</option>
+        <option value="https://github.io">🔬 Science & Tech</option>
+        <option value="https://github.io">🎬 Animation</option>
+      </select>
+
+      <button id="randomBtn" title="Surf to a random channel">🎲 Random</button>
+      <button id="btn-grid-1" class="grid-btn active" data-grid="1">1x View</button>
+      <button id="btn-grid-2" class="grid-btn" data-grid="2">2x Split</button>
+      <button id="btn-grid-4" class="grid-btn" data-grid="4">4x Quad</button>
+      <button id="openCustomModalBtn">⚙️ Customize</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside id="sidebar">
+      <div class="sidebar-controls">
+        <input type="text" id="searchInput" placeholder="Search channels or categories..." />
+        <div class="filter-tabs">
+          <button id="tabAll" class="active">All Channels</button>
+          <button id="tabFav">🍌 Favorites</button>
+        </div>
+      </div>
+      <div class="channel-list" id="channelList"></div>
+      <div class="status-bar" id="statusBar">MonkeTV Ready • Use ↑/↓ arrows to surf</div>
+    </aside>
+
+    <main id="videoStage" class="grid-1"></main>
+  </div>
+
+  <!-- MonkeTV Studio Customizer Modal -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal">
+      <h2>🐒 MonkeTV Studio Customizer</h2>
+
+      <div class="setting-col">
+        <label><strong>Inject Custom .M3U Playlist or Direct .M3U8 Stream</strong></label>
+        <div class="input-row">
+          <input type="text" id="customUrlInput" placeholder="https://example.com" />
+          <button id="injectUrlBtn">Load</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label>Accent Color</label>
+        <input type="color" id="accentPicker" value="#f59e0b" />
+      </div>
+
+      <div class="setting-row">
+        <label>Background Theme</label>
+        <select id="themePreset">
+          <option value="jungle">Deep Jungle (Default)</option>
+          <option value="oled">Pure OLED Black</option>
+          <option value="midnight">Midnight Slate</option>
+          <option value="cyber">Cyberpunk Purple</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label>Sidebar Position</label>
+        <select id="sidebarSideSelect">
+          <option value="left">Left Side</option>
+          <option value="right">Right Side</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label>Corner Roundness</label>
+        <input type="range" id="radiusSlider" min="0" max="24" value="10" />
+      </div>
+
+      <div class="setting-row">
+        <label>Retro CRT Scanlines</label>
+        <input type="checkbox" id="crtToggle" />
+      </div>
+
+      <div class="setting-col">
+        <label><strong>Custom CSS Override</strong></label>
+        <textarea id="customCssInput" rows="3" placeholder="/* Example: header { height: 70px; } */"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button id="resetThemeBtn">Reset Defaults</button>
+        <button class="active" id="closeCustomModalBtn">Save & Close</button>
+      </div>
+    </div>
+  </div>
+
+  <style id="userCustomStyles"></style>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
